@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Documento Técnico - UASD Inteligente</title>
+<style>
+@page {
+  size: A4;
+  margin: 2cm;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  color: #263445;
+  line-height: 1.6;
+  font-size: 11pt;
+}
+.cover {
+  text-align: center;
+  padding-top: 100px;
+  page-break-after: always;
+}
+.cover h1 {
+  color: #17365D;
+  font-size: 32px;
+}
+.cover h2 {
+  color: #52677f;
+  font-size: 17px;
+  font-weight: normal;
+}
+.info {
+  margin: 65px auto;
+  width: 85%;
+  text-align: left;
+  background: #f1f5fa;
+  padding: 20px;
+  border: 1px solid #d5dfeb;
+}
+h2 {
+  color: #17365D;
+  border-bottom: 2px solid #d5dfeb;
+  padding-bottom: 5px;
+  margin-top: 28px;
+}
+h3 { color: #315b89; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 10pt;
+}
+th {
+  background: #17365D;
+  color: white;
+}
+td, th {
+  border: 1px solid #ccd6e2;
+  padding: 9px;
+  text-align: left;
+  vertical-align: top;
+}
+tr:nth-child(even) { background: #f3f6fa; }
+.evidence {
+  text-align: center;
+  margin: 25px 0;
+  page-break-inside: avoid;
+}
+.evidence img {
+  max-width: 100%;
+  max-height: 17cm;
+  object-fit: contain;
+}
+.caption {
+  font-size: 9pt;
+  color: #555;
+  font-style: italic;
+}
+footer {
+  margin-top: 35px;
+  text-align: center;
+  color: #777;
+  font-size: 9pt;
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>UASD INTELIGENTE</h1>
+  <h2>Chatbot de consulta del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo</h2>
+
+  <div class="info">
+    <p><strong>Proyecto:</strong> UASD Inteligente</p>
+    <p><strong>Asignatura:</strong> Laboratorio de Lenguaje de Programación III – Web</p>
+    <p><strong>Institución:</strong> Universidad Autónoma de Santo Domingo (UASD)</p>
+    <p><strong>Estudiante:</strong> Engels Mejía</p>
+    <p><strong>Fecha:</strong> Noviembre de 2026</p>
+  </div>
+
+  <h2 style="border:none">Documento técnico del proyecto final</h2>
+</div>
+
+<h2>1. Descripción del problema</h2>
+<p>
+La comunidad universitaria necesita consultar las disposiciones del Estatuto
+Orgánico de la UASD de una manera sencilla y rápida. La lectura manual de un
+documento extenso puede dificultar la localización de artículos relacionados
+con una pregunta concreta.
+</p>
+<p>
+UASD Inteligente propone una interfaz conversacional que permite escribir
+preguntas en lenguaje natural y recibir respuestas basadas en el contenido
+del Estatuto Orgánico procesado por el sistema.
+</p>
+
+<h2>2. Usuarios a los que va dirigido</h2>
+<p>
+Está dirigido principalmente a estudiantes, docentes y miembros de la
+comunidad universitaria que necesiten orientarse sobre disposiciones
+contenidas en el Estatuto Orgánico. Funciona como herramienta de consulta
+y no sustituye la lectura del documento oficial ni la orientación de las
+autoridades universitarias.
+</p>
+
+<h2>3. Arquitectura del sistema</h2>
+<p>La aplicación utiliza una arquitectura cliente-servidor dividida en dos partes:</p>
+<ul>
+  <li><strong>Frontend:</strong> desarrollado con React y Vite. Presenta la interfaz del chatbot, recibe las preguntas y muestra las respuestas y sus fuentes.</li>
+  <li><strong>Backend:</strong> desarrollado con Node.js y Express. Expone la API REST, recibe las preguntas y ejecuta la búsqueda en el contenido del Estatuto.</li>
+  <li><strong>Base de conocimiento:</strong> el PDF del Estatuto se procesa y organiza en archivos de texto y JSON. El archivo de artículos contiene 146 artículos.</li>
+</ul>
+<p><strong>Flujo de funcionamiento:</strong></p>
+<ol>
+  <li>El usuario escribe una pregunta en la interfaz React.</li>
+  <li>El frontend envía la pregunta al endpoint POST /api/chat.</li>
+  <li>Express recibe la solicitud y ejecuta el módulo de búsqueda.</li>
+  <li>El sistema identifica artículos relacionados con la pregunta.</li>
+  <li>El backend devuelve una respuesta y las fuentes en formato JSON.</li>
+  <li>React presenta el resultado al usuario.</li>
+</ol>
+
+<h2>4. Tecnologías y herramientas utilizadas</h2>
+<table>
+<tr><th>Tecnología</th><th>Uso en el proyecto</th></tr>
+<tr><td>HTML</td><td>Estructura de la aplicación web.</td></tr>
+<tr><td>CSS</td><td>Diseño visual y adaptación de la interfaz.</td></tr>
+<tr><td>JavaScript</td><td>Lógica e interactividad.</td></tr>
+<tr><td>React</td><td>Construcción de la interfaz y componentes del chatbot.</td></tr>
+<tr><td>Vite</td><td>Herramienta de desarrollo del frontend.</td></tr>
+<tr><td>Node.js</td><td>Entorno de ejecución del backend.</td></tr>
+<tr><td>Express</td><td>Creación de rutas y API REST.</td></tr>
+<tr><td>CORS</td><td>Configuración de comunicación entre frontend y backend.</td></tr>
+<tr><td>dotenv</td><td>Manejo de variables de entorno.</td></tr>
+<tr><td>pdf-parse</td><td>Extracción de texto del documento PDF.</td></tr>
+<tr><td>JSON</td><td>Almacenamiento estructurado de los artículos procesados.</td></tr>
+<tr><td>Git y GitHub</td><td>Control de versiones y alojamiento del código fuente.</td></tr>
+</table>
+
+<h2>5. Funcionalidades desarrolladas</h2>
+<ul>
+  <li>Interfaz de conversación para introducir preguntas en lenguaje natural.</li>
+  <li>Presentación de respuestas en el área de chat.</li>
+  <li>Búsqueda de información en los artículos procesados del Estatuto Orgánico.</li>
+  <li>Priorización de resultados mediante palabras clave, sinónimos y reglas temáticas.</li>
+  <li>Presentación de artículos relacionados como fuentes de consulta.</li>
+  <li>Validación de preguntas vacías.</li>
+  <li>Respuesta informativa cuando no se encuentra información suficiente.</li>
+  <li>Respuestas específicas verificadas para consultas sobre órganos de gobierno, misión y menciones sobre becas.</li>
+</ul>
+
+<h2>6. Endpoints principales de la API</h2>
+<table>
+<tr><th>Método y ruta</th><th>Descripción</th></tr>
+<tr><td>GET /</td><td>Devuelve información básica del proyecto y confirma que el servidor está activo.</td></tr>
+<tr><td>GET /api/health</td><td>Comprueba el estado de funcionamiento de la API.</td></tr>
+<tr><td>POST /api/chat</td><td>Recibe una pregunta, consulta el Estatuto y devuelve una respuesta junto con las fuentes relacionadas.</td></tr>
+</table>
+
+<h3>Ejemplo de solicitud POST /api/chat</h3>
+<pre style="background:#f1f5fa;padding:12px;white-space:pre-wrap">
+{
+  "question": "¿Cuál es la máxima autoridad de la UASD?"
+}
+</pre>
+<p>La respuesta contiene las propiedades <strong>answer</strong> y <strong>sources</strong>.</p>
+
+<h2>7. Evidencias del funcionamiento</h2>
+<p>
+Las siguientes imágenes muestran la interfaz y las pruebas de funcionamiento
+de UASD Inteligente.
+</p>
+
+<div class="evidence">
+  <img src="evidencias/Capture.PNG" alt="Primera captura de UASD Inteligente">
+  <p class="caption">Figura 1. Evidencia de la aplicación UASD Inteligente.</p>
+</div>
+
+<div class="evidence">
+  <img src="evidencias/Capture 1.PNG" alt="Segunda captura de UASD Inteligente">
+  <p class="caption">Figura 2. Segunda evidencia de funcionamiento del chatbot.</p>
+</div>
+
+<h2>8. Alcance y consideraciones</h2>
+<p>
+La búsqueda del chatbot se basa en coincidencias de términos, sinónimos y
+reglas temáticas definidas en el proyecto. No es un modelo de inteligencia
+artificial generativa y no garantiza interpretar cualquier formulación
+posible. Las respuestas deben contrastarse con el artículo citado y con la
+versión oficial vigente del Estatuto. Cuando el documento no ofrece
+información suficiente, el sistema debe indicarlo.
+</p>
+
+<h2>9. Conclusión</h2>
+<p>
+UASD Inteligente integra tecnologías de desarrollo web, una API REST y
+procesamiento de documentos para facilitar la consulta del Estatuto Orgánico
+de la UASD. El proyecto demuestra la comunicación entre frontend y backend,
+el manejo de información estructurada, la búsqueda de contenido y la
+presentación de fuentes para apoyar las respuestas.
+</p>
+<p>
+Como mejora futura, el sistema puede ampliar su mecanismo de recuperación,
+incorporar más documentos institucionales y fortalecer las pruebas de precisión.
+</p>
+
+<footer>
+UASD Inteligente — Documento técnico del proyecto final — 2026
+</footer>
+
+</body>
+</html>

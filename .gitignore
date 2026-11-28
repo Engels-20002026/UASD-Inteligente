@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Archivos privados
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Archivos generados
+dist/
+coverage/
+
+# Logs
+*.log
